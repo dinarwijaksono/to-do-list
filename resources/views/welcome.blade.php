@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="cupcake">
+<html lang="en" data-theme="night">
 
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
     @vite('resources/css/app.css')
 </head>
 
-<body>
+<body class="bg-base-300">
 
     <h1 class="text-3xl font-bold underline">Lorem ipsum dolor sit amet consectetur adipisicing.</h1>
 
