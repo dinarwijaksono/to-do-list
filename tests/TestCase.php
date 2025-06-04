@@ -11,7 +11,7 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        config(['database.default' => 'mysql']);
+        config(['database.default' => 'mysql-test']);
 
         DB::table('users')->delete();
     }
