@@ -8,7 +8,7 @@ class AuthController extends Controller
 {
     public function login()
     {
-        return 'login-page';
+        return view('auth.login');
     }
 
     public function register()
