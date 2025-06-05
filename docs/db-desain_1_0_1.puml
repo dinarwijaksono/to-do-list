@@ -1,0 +1,35 @@
+@startuml
+
+entity users {
+    * id INT <<PK>>
+    --
+    * email VARCHAR(100) UNIQUE
+    * name VARCHAR(100)
+    * created_at DATE
+    * updated_at DATE 
+}
+
+entity to_do {
+    * id INT <<PK>>
+    * user_id foregnId
+    --
+    * code VARCHAR(10) UNIQUE
+    * name VARCHAR(100)
+    * created_at DATE
+    * updated_at DATE 
+}
+
+entity list_to_do {
+    * id INT <<PK>>
+    * to_do_id foregnId
+    --
+    * description VARCHAR(100)
+    * checked BOOL
+    * created_at DATE
+    * updated_at DATE 
+}
+
+users ||--o{ to_do
+to_do }o--|| list_to_do
+
+@enduml
