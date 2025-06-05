@@ -33,13 +33,7 @@
                 </div>
 
                 <div class="flex-none justify-center itmes-center">
-                    <div class="avatar mx-2">
-                        <div class="avatar avatar-placeholder">
-                            <div class="bg-neutral text-neutral-content w-8 rounded-full">
-                                <span class="text-sm">X</span>
-                            </div>
-                        </div>
-                    </div>
+                    <a class="btn btn-link no-underline">Profile</a>
                 </div>
 
             </div>
@@ -63,54 +57,62 @@
 
                         @for ($i = 0; $i < 10; $i++)
                             <section class="mb-8 bg-base-100 rounded shadow-2xl text-slate-400">
-                                <div class="p-4 border-b-1 border-neutral">
+                                <div
+                                    class="flex items-center justify-between  p-4 border-b-1 border-neutral group h-14">
                                     <h2 class="font-bold">To do list</h2>
+
+                                    <button class="hidden group-hover:block btn btn-error btn-sm text-slate-50">
+                                        Hapus
+                                    </button>
                                 </div>
 
                                 <section>
-                                    <div class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral">
-                                        <div class="basis-1/12 text-center">
+                                    <div
+                                        class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral group">
+                                        <div class="basis-1/12 h-10 flex justify-center items-center">
                                             <input type="checkbox" id="checkbox3" class="checkbox checkbox-sm" />
                                         </div>
 
-                                        <div class="basis-10/12">
+                                        <div class="basis-10/12 flex justify-start items-center">
                                             <label for="checkbox3">Desain a ad</label>
                                         </div>
-                                        <div class="basis-1/12 flex justify-center">
-                                            <button class="btn btn-ghost">
+
+                                        <div class="basis-1/12 flex justify-center items-center">
+                                            <button class="hidden group-hover:block btn btn-ghost">
                                                 <i class="fa-regular fa-trash-can"></i>
                                             </button>
                                         </div>
                                     </div>
 
-                                    <div class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral">
-                                        <div class="basis-1/12 text-center">
-                                            <input type="checkbox" id="checkbox3" class="checkbox checkbox-sm"
-                                                checked />
+                                    <div
+                                        class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral group">
+                                        <div class="basis-1/12 h-10 flex justify-center items-center">
+                                            <input type="checkbox" id="checkbox3" class="checkbox checkbox-sm" />
                                         </div>
 
-                                        <div class="basis-10/12">
-                                            <label for="checkbox3" class="line-through">Desain a ad</label>
+                                        <div class="basis-10/12 flex justify-start items-center">
+                                            <label for="checkbox3">Desain a ad</label>
                                         </div>
-                                        <div class="basis-1/12 flex justify-center">
-                                            <button class="btn btn-ghost">
+
+                                        <div class="basis-1/12 flex justify-center items-center">
+                                            <button class="hidden group-hover:block btn btn-ghost">
                                                 <i class="fa-regular fa-trash-can"></i>
                                             </button>
                                         </div>
                                     </div>
 
-                                    <div class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral">
-                                        <div class="basis-1/12 text-center">
-                                            <input type="checkbox" id="checkbox3" class="checkbox checkbox-sm"
-                                                checked />
+                                    <div
+                                        class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral group">
+                                        <div class="basis-1/12 h-10 flex justify-center items-center">
+                                            <input type="checkbox" id="checkbox3" class="checkbox checkbox-sm" />
                                         </div>
 
-                                        <div class="basis-10/12">
-                                            <label for="checkbox3" class="line-through">Desain a ad</label>
+                                        <div class="basis-10/12 flex justify-start items-center">
+                                            <label for="checkbox3">Desain a ad</label>
                                         </div>
 
-                                        <div class="basis-1/12 flex justify-center">
-                                            <button class="btn btn-ghost">
+                                        <div class="basis-1/12 flex justify-center items-center">
+                                            <button class="hidden group-hover:block btn btn-ghost">
                                                 <i class="fa-regular fa-trash-can"></i>
                                             </button>
                                         </div>
@@ -124,6 +126,41 @@
                                 </section>
                             </section>
                         @endfor
+
+                        <div class="hidden top-0 right-0 bottom-0 left-0 bg-slate-300/20 z-50">
+                            <div class="flex h-screen justify-center items-center">
+                                <section class="w-7/12 mb-4 bg-base-100 rounded shadow-2xl text-slate-400">
+                                    <div class="p-4 border-b-1 border-neutral">
+                                        <h2 class="font-bold">Buat To Do</h2>
+                                    </div>
+
+                                    <section class="px-8 py-4">
+
+                                        <div class="mb-4">
+                                            <label for="username" class="mb-4">Nama</label>
+                                            <input type="text" id="name"
+                                                class="w-full input input-neutral bg-base-300" placeholder="Username"
+                                                autocomplete="off">
+                                            <p class="text-red-500 italic text-sm">Lorem ipsum, dolor sit amet
+                                                consectetur
+                                                adipisicing.
+                                            </p>
+                                        </div>
+
+
+                                    </section>
+
+                                    <div
+                                        class="p-4 border-t-1 border-neutral flex items-center gap-2 justify-end overflow-scroll">
+
+                                        <button class="btn btn-error btn-sm text-white w-2/12">Batal</button>
+
+                                        <button class="btn btn-secondary btn-sm text-white w-2/12">Kirim</button>
+
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
 
 
                     </div>
