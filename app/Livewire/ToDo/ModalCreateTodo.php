@@ -2,6 +2,7 @@
 
 namespace App\Livewire\ToDo;
 
+use App\Livewire\Component\AlertSuccess;
 use App\Models\ToDo;
 use Illuminate\Support\Facades\Log;
 use Livewire\Component;
@@ -60,6 +61,7 @@ class ModalCreateTodo extends Component
         $this->open = false;
 
         $this->dispatch('refresh')->to(ListTodo::class);
+        $this->dispatch('do-open', 'Todo berhasil di buat.')->to(AlertSuccess::class);
     }
 
     public function render()

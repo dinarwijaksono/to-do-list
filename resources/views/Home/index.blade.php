@@ -34,6 +34,8 @@
 
                     <div class="mx-2 pt-2 px-4">
 
+                        @livewire('component.alert-success')
+
                         @livewire('to-do.list-todo')
 
                         @livewire('to-do.modal-create-todo')

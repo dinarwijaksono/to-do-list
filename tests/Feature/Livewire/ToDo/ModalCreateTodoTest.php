@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Livewire\ToDo;
 
+use App\Livewire\Component\AlertSuccess;
 use App\Livewire\ToDo\ListTodo;
 use App\Livewire\ToDo\ModalCreateTodo;
 use App\Models\User;
@@ -44,7 +45,8 @@ class ModalCreateTodoTest extends TestCase
         Livewire::test(ModalCreateTodo::class)
             ->set('name', 'contoh to do')
             ->call('createTodo')
-            ->assertDispatchedTo(ListTodo::class, 'refresh');
+            ->assertDispatchedTo(ListTodo::class, 'refresh')
+            ->assertDispatchedTo(AlertSuccess::class, 'do-open', 'Todo berhasil di buat.');
 
         $this->assertDatabaseHas('to_dos', [
             'user_id' => $this->user->id,
