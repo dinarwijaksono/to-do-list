@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('to_do_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('to_do_id');
+            $table->foreignId('to_do_id')->constrained('to_dos')->onDelete('cascade');
             $table->string('description', 100);
             $table->boolean('checked')->default(false);
             $table->timestamps();

@@ -17,53 +17,23 @@
             </div>
 
             <section>
-                <div class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral group">
-                    <div class="basis-1/12 h-10 flex justify-center items-center">
-                        <input type="checkbox" id="checkbox3" class="checkbox checkbox-sm" />
-                    </div>
+                @foreach ($listTodoItem->where('to_do_id', $key->id) as $item)
+                    <div class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral group">
+                        <div class="basis-1/12 h-10 flex justify-center items-center">
+                            <input type="checkbox" class="checkbox checkbox-sm" />
+                        </div>
 
-                    <div class="basis-10/12 flex justify-start items-center">
-                        <label for="checkbox3">Desain a ad</label>
-                    </div>
+                        <div class="basis-10/12 flex justify-start items-center">
+                            <label>{{ $item->description }}</label>
+                        </div>
 
-                    <div class="basis-1/12 flex justify-center items-center">
-                        <button class="hidden group-hover:block btn btn-ghost">
-                            <i class="fa-regular fa-trash-can"></i>
-                        </button>
+                        <div class="basis-1/12 flex justify-center items-center">
+                            <button class="hidden group-hover:block btn btn-ghost">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
                     </div>
-                </div>
-
-                <div class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral group">
-                    <div class="basis-1/12 h-10 flex justify-center items-center">
-                        <input type="checkbox" id="checkbox3" class="checkbox checkbox-sm" />
-                    </div>
-
-                    <div class="basis-10/12 flex justify-start items-center">
-                        <label for="checkbox3">Desain a ad</label>
-                    </div>
-
-                    <div class="basis-1/12 flex justify-center items-center">
-                        <button class="hidden group-hover:block btn btn-ghost">
-                            <i class="fa-regular fa-trash-can"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral group">
-                    <div class="basis-1/12 h-10 flex justify-center items-center">
-                        <input type="checkbox" id="checkbox3" class="checkbox checkbox-sm" />
-                    </div>
-
-                    <div class="basis-10/12 flex justify-start items-center">
-                        <label for="checkbox3">Desain a ad</label>
-                    </div>
-
-                    <div class="basis-1/12 flex justify-center items-center">
-                        <button class="hidden group-hover:block btn btn-ghost">
-                            <i class="fa-regular fa-trash-can"></i>
-                        </button>
-                    </div>
-                </div>
+                @endforeach
 
                 <div class="items-center py-2 px-4 text-center">
                     <button wire:click="openModalCreateTodoItem('{{ $key->code }}')"

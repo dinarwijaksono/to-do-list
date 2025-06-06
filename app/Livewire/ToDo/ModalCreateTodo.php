@@ -59,6 +59,7 @@ class ModalCreateTodo extends Component
         ]);
 
         $this->open = false;
+        $this->name = '';
 
         $this->dispatch('refresh')->to(ListTodo::class);
         $this->dispatch('do-open', 'Todo berhasil di buat.')->to(AlertSuccess::class);

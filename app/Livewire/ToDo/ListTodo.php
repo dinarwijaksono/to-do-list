@@ -5,18 +5,23 @@ namespace App\Livewire\ToDo;
 use App\Livewire\Component\AlertSuccess;
 use App\Livewire\TodoItem\ModalCreateTodoItem;
 use App\Models\ToDo;
+use App\Models\ToDoItem;
 use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
 class ListTodo extends Component
 {
     public $listTodo;
+    public $listTodoItem;
 
     public function boot()
     {
         $this->listTodo = ToDo::where('user_id', auth()->user()->id)
             ->orderByDesc('created_at')
             ->get();
+
+        $this->listTodoItem = ToDoItem::all();
+
         Log::info('dapatkan todo berhasil', [
             'user_id' => auth()->user()->id
         ]);
