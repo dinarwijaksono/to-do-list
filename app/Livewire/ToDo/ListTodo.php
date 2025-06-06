@@ -6,6 +6,7 @@ use App\Livewire\Component\AlertSuccess;
 use App\Livewire\TodoItem\ModalCreateTodoItem;
 use App\Models\ToDo;
 use App\Models\ToDoItem;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
@@ -42,6 +43,24 @@ class ListTodo extends Component
     public function openModalCreateTodoItem(string $code)
     {
         $this->dispatch('do-open', $code)->to(ModalCreateTodoItem::class);
+    }
+
+    public function checkTogle(int $id)
+    {
+        $item = ToDoItem::where('id', $id)->first();
+
+        ToDoItem::where('id', $id)
+            ->update([
+                'checked' => !$item->checked,
+                'updated_at' => Carbon::now()
+            ]);
+
+        Log::info('checked item todo berhasil.', [
+            'user_id' => auth()->user()->id,
+            'todo_item_id' => $id
+        ]);
+
+        $this->dispatch('refresh')->self();
     }
 
     public function deleteTodo(string $code)

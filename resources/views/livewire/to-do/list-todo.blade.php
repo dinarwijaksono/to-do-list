@@ -18,13 +18,17 @@
 
             <section>
                 @foreach ($listTodoItem->where('to_do_id', $key->id) as $item)
-                    <div class="items-center hover:bg-base-300 py-1 px-4 flex border-b border-neutral group">
-                        <div class="basis-1/12 h-10 flex justify-center items-center">
-                            <input type="checkbox" class="checkbox checkbox-sm" />
+                    <div class="items-center hover:bg-base-300 px-4 flex border-b border-neutral group">
+                        <div wire:click="checkTogle('{{ $item->id }}')"
+                            class="basis-1/12 h-10 flex justify-center items-center">
+                            <input type="checkbox" class="checkbox checkbox-sm" @checked($item->checked) />
                         </div>
 
-                        <div class="basis-10/12 flex justify-start items-center">
-                            <label>{{ $item->description }}</label>
+                        <div wire:click="checkTogle('{{ $item->id }}')"
+                            class="basis-10/12 flex justify-start my-2 items-center">
+                            <label @class([
+                                'line-through' => $item->checked,
+                            ])>{{ $item->description }}</label>
                         </div>
 
                         <div class="basis-1/12 flex justify-center items-center">

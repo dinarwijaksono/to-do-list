@@ -64,6 +64,31 @@ class ListTodoTest extends TestCase
             ->assertDispatchedTo(ModalCreateTodoItem::class, 'do-open');
     }
 
+    public function test_checked_togle_item_success()
+    {
+        $this->seed(CreateTodoSeeder::class);
+        $this->seed(CreateTodoItemSeeder::class);
+        $item = ToDoItem::first();
+
+        Livewire::test(ListTodo::class)
+            ->call('checkTogle', $item->id)
+            ->assertDispatched('refresh');
+
+        $this->assertDatabaseHas('to_do_items', [
+            'id' => $item->id,
+            'checked' => true
+        ]);
+
+        Livewire::test(ListTodo::class)
+            ->call('checkTogle', $item->id)
+            ->assertDispatched('refresh');
+
+        $this->assertDatabaseHas('to_do_items', [
+            'id' => $item->id,
+            'checked' => false
+        ]);
+    }
+
     public function test_delete_todo_success()
     {
         $this->seed(CreateTodoSeeder::class);
