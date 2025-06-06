@@ -2,8 +2,10 @@
 
 namespace Tests\Feature\Livewire\ToDo;
 
+use App\Livewire\Component\AlertSuccess;
 use App\Livewire\ToDo\ListTodo;
 use App\Livewire\ToDo\ModalCreateTodo;
+use App\Models\ToDo;
 use App\Models\User;
 use Database\Seeders\CreateTodoSeeder;
 use Database\Seeders\CreateUserSeeder;
@@ -47,5 +49,26 @@ class ListTodoTest extends TestCase
         Livewire::test(ListTodo::class)
             ->call('openModalCreateTodo')
             ->assertDispatchedTo(ModalCreateTodo::class, 'do-open');
+    }
+
+    public function test_delete_todo_success()
+    {
+        $this->seed(CreateTodoSeeder::class);
+        $todo = ToDo::first();
+
+        $this->assertDatabaseHas('to_dos', [
+            'user_id' => $this->user->id,
+            'code' => $todo->code
+        ]);
+
+        Livewire::test(ListTodo::class)
+            ->call('deleteTodo', $todo->code)
+            ->assertDispatchedTo(AlertSuccess::class, 'do-open', 'Todo berhasil dihapus.')
+            ->assertDispatched('refresh');
+
+        $this->assertDatabaseMissing('to_dos', [
+            'code' => $todo->code,
+            'user_id' => $this->user->id
+        ]);
     }
 }

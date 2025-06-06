@@ -10,7 +10,8 @@
             <div class="flex items-center justify-between  p-4 border-b-1 border-neutral group h-14">
                 <h2 class="font-bold">{{ $key->name }}</h2>
 
-                <button class="hidden group-hover:block btn btn-error btn-sm text-slate-50">
+                <button type="button" wire:click="deleteTodo('{{ $key->code }}')"
+                    class="hidden group-hover:block btn btn-error btn-sm text-slate-50">
                     Hapus
                 </button>
             </div>
