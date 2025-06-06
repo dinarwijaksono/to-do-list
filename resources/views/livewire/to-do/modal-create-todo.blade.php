@@ -28,7 +28,7 @@
                     class="btn btn-error btn-sm text-white w-2/12">Batal</button>
 
                 <button type="button" wire:click="createTodo"
-                    class="btn btn-secondary btn-sm text-white w-2/12">Kirim</button>
+                    class="btn btn-secondary btn-sm text-white w-2/12">Simpan</button>
 
             </div>
         </section>

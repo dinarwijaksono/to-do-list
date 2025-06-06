@@ -58,6 +58,8 @@ class ModalCreateTodo extends Component
         ]);
 
         $this->open = false;
+
+        $this->dispatch('refresh')->to(ListTodo::class);
     }
 
     public function render()

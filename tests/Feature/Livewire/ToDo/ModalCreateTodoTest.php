@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Livewire\ToDo;
 
+use App\Livewire\ToDo\ListTodo;
 use App\Livewire\ToDo\ModalCreateTodo;
 use App\Models\User;
 use Database\Seeders\CreateUserSeeder;
@@ -42,7 +43,8 @@ class ModalCreateTodoTest extends TestCase
     {
         Livewire::test(ModalCreateTodo::class)
             ->set('name', 'contoh to do')
-            ->call('createTodo');
+            ->call('createTodo')
+            ->assertDispatchedTo(ListTodo::class, 'refresh');
 
         $this->assertDatabaseHas('to_dos', [
             'user_id' => $this->user->id,
