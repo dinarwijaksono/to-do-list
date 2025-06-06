@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('list_to_dos', function (Blueprint $table) {
+        Schema::create('to_do_items', function (Blueprint $table) {
             $table->id();
             $table->foreignId('to_do_id');
             $table->string('description', 100);
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('list_to_dos');
+        Schema::dropIfExists('to_do_items');
     }
 };

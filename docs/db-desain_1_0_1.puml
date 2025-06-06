@@ -19,7 +19,7 @@ entity to_do {
     * updated_at DATE 
 }
 
-entity list_to_do {
+entity to_do_item {
     * id INT <<PK>>
     * to_do_id foregnId
     --
@@ -30,6 +30,6 @@ entity list_to_do {
 }
 
 users ||--o{ to_do
-to_do }o--|| list_to_do
+to_do }o--|| to_do_item
 
 @enduml
