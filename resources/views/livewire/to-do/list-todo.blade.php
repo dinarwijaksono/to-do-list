@@ -28,7 +28,8 @@
                         </div>
 
                         <div class="basis-1/12 flex justify-center items-center">
-                            <button class="hidden group-hover:block btn btn-ghost">
+                            <button wire:click="deleteTodoItem('{{ $item->id }}')"
+                                class="hidden group-hover:block btn btn-ghost">
                                 <i class="fa-regular fa-trash-can"></i>
                             </button>
                         </div>

@@ -59,6 +59,20 @@ class ListTodo extends Component
         $this->dispatch('refresh')->self();
     }
 
+    public function deleteTodoItem(int $idItem)
+    {
+        ToDoItem::where('id', $idItem)
+            ->delete();
+
+        Log::info('hapus item todo berhasil', [
+            'user_id' => auth()->user()->id,
+            'to_do_item_id' => $idItem
+        ]);
+
+        $this->dispatch('do-open', 'Todo item berhasil dihapus.')->to(AlertSuccess::class);
+        $this->dispatch('refresh')->self();
+    }
+
     public function render()
     {
         return view('livewire.to-do.list-todo');

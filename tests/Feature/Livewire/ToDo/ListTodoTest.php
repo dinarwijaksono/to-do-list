@@ -7,7 +7,9 @@ use App\Livewire\ToDo\ListTodo;
 use App\Livewire\ToDo\ModalCreateTodo;
 use App\Livewire\TodoItem\ModalCreateTodoItem;
 use App\Models\ToDo;
+use App\Models\ToDoItem;
 use App\Models\User;
+use Database\Seeders\CreateTodoItemSeeder;
 use Database\Seeders\CreateTodoSeeder;
 use Database\Seeders\CreateUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -80,6 +82,26 @@ class ListTodoTest extends TestCase
         $this->assertDatabaseMissing('to_dos', [
             'code' => $todo->code,
             'user_id' => $this->user->id
+        ]);
+    }
+
+    public function test_delete_todo_item_success()
+    {
+        $this->seed(CreateTodoSeeder::class);
+        $this->seed(CreateTodoItemSeeder::class);
+        $item = ToDoItem::first();
+
+        $this->assertDatabaseHas('to_do_items', [
+            'id' => $item->id
+        ]);
+
+        Livewire::test(ListTodo::class)
+            ->call('deleteTodoItem', $item->id)
+            ->assertDispatchedTo(AlertSuccess::class, 'do-open', 'Todo item berhasil dihapus.')
+            ->assertDispatched('refresh');
+
+        $this->assertDatabaseMissing('to_do_items', [
+            'id' => $item->id
         ]);
     }
 }
