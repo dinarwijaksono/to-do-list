@@ -3,6 +3,7 @@
 namespace App\Livewire\ToDo;
 
 use App\Livewire\Component\AlertSuccess;
+use App\Livewire\TodoItem\ModalCreateTodoItem;
 use App\Models\ToDo;
 use Illuminate\Support\Facades\Log;
 use Livewire\Component;
@@ -31,6 +32,11 @@ class ListTodo extends Component
     public function openModalCreateTodo()
     {
         $this->dispatch('do-open')->to(ModalCreateTodo::class);
+    }
+
+    public function openModalCreateTodoItem(string $code)
+    {
+        $this->dispatch('do-open', $code)->to(ModalCreateTodoItem::class);
     }
 
     public function deleteTodo(string $code)

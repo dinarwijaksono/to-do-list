@@ -66,7 +66,8 @@
                 </div>
 
                 <div class="items-center py-2 px-4 text-center">
-                    <button class="btn btn-link no-underline p-0">
+                    <button wire:click="openModalCreateTodoItem('{{ $key->code }}')"
+                        class="btn btn-link no-underline p-0">
                         <i class="fa-solid fa-plus"></i> Add new task
                     </button>
                 </div>

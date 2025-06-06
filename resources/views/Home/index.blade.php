@@ -40,6 +40,8 @@
 
                         @livewire('to-do.modal-create-todo')
 
+                        @livewire('todo-item.modal-create-todo-item')
+
                     </div>
                 </main>
             </div>
